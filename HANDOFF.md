@@ -5,11 +5,11 @@ mengeluarkan kapabilitas model agent secara maksimal, dengan gerbang reverse
 prompting + grounding anti-hallucination).
 
 **File di folder ini:**
-- `SPEC-HARNESS.md` — dokumen spesifikasi kebutuhan (draf **v1.1**, 2026-12-21).
-  42 kriteria ber-ID: R-EL-01..15 (elicitation gate), R-GR-01..06 (grounding),
+- `SPEC-HARNESS.md` — dokumen spesifikasi kebutuhan (draf **v1.2**, 2026-12-21).
+  46 kriteria ber-ID: R-EL-01..15 (elicitation gate), R-GR-01..06 (grounding),
   R-EX (infra eksekusi), R-VE (verifikasi), R-ME (memory), R-NF (non-fungsional),
-  R-HM-01..08 (**L5 Harness Meta-Awareness** — harness dipahami model).
-  Termasuk metrik evaluasi M1–M13, risiko, mapping ke pi, roadmap Fase 0–3,
+  R-HM-01..12 (**L5 Harness Meta-Awareness** — harness dipahami model).
+  Termasuk metrik evaluasi M1–M15, risiko, mapping ke pi, roadmap Fase 0–3,
   5 keputusan terbuka (§10).
 - `NOTES.md` — backbone riset: semua temuan terdistilasi dengan angka & sumber
   (Synopticon harness effect, ICLR 2025 Active Task Disambiguation/EIG,
@@ -17,21 +17,48 @@ prompting + grounding anti-hallucination).
   prompting, oh-no-harness interview skill, definisi konstitutif arXiv
   2606.10106, studi 11 harness arXiv 2609.00006, dll). §8 = riset
   **self-comprehensibility** (Hermes #24154, arXiv 2612.09551/2606.22528/
-  2605.26731/2510.22977, Anthropic tool-writing, ADK-Rust, Harn).
+  2605.26731/2510.22977, Anthropic tool-writing, ADK-Rust, Harn); §8.10–8.11 =
+  distilasi **deep-dive putaran 3** (4 sudut paralel).
+- `research/deepdive/angle-{a,b,c,d}-*.md` — temuan mentah deep-dive putaran 3:
+  A = bukti empiris kegagalan memahami runtime; B = batas ilmiah introspeksi;
+  C = pola engineering harness produksi; D = teori, evaluasi & masalah terbuka
+  (semua sumber terverifikasi, tabel referensi lengkap di masing-masing file).
+- `prototype/fase-0/` — artefak Fase 0 (tanpa kode): AGENTS-RATCHET.md,
+  TEMPLATE-ELICITATION.md, TEMPLATE-KONTRAK-SPEC.md, validation-dry-run.md
+  (dry run cleanup-deps; M1–M3 informal ✓).
+- `.agents/skills/interview/` — **artefak Fase 1**: skill pi `interview`
+  (SKILL.md = gerbang elicitation L0 + references/kontrak-spec.md).
+  Project-local, ter-discover via `.agents/skills/` di repo root.
+  **Format pertanyaan (2026-12-21):** tiap ronde = satu pertanyaan fokus +
+  opsi ter-enumerasi (A/B/C) + rekomendasi & alasan + escape hatch "atau jawab
+  sendiri" (default semua pertanyaan, bukan hanya fatigue).
+- `specs/csv-data-export.md` — **artefak validasi**: kontrak spec approved
+  (tugas greenfield "download data sendiri dalam CSV"; 5 ronde Standard; Fase A✓).
+- `prototype/fase-1/README.md` — Fase 1: cara aktivasi + uji nyata skill.
 - `HANDOFF.md` — file ini.
 
-**Status riset:** SELESAI (dua putaran: elicitation/grounding, lalu
-self-comprehensibility atas insight user m00014). Spec v1.1 ditulis sebagai
-draf untuk review user.
+**Status riset:** SELESAI (tiga putaran: elicitation/grounding → self-comprehensibility
+atas insight user m00014 → deep-dive self-comprehensibility 4 sudut paralel:
+bukti kegagalan runtime, batas introspeksi, pola engineering produksi, teori &
+evaluasi). Spec v1.2 ditulis sebagai draf untuk review user.
 
-**Keputusan yang masih MENUNGGU user (SPEC-HARNESS.md §10):**
-1. Path: (a) prototype Fase 0–2 di pi, (b) iterasi spec dulu, (c) cukup referensi.
-2. Depth default interview: Standard (rekomendasi riset) vs Quick.
-3. Cakupan L0: hanya coding task vs semua jenis tugas.
-4. Preference profiles: dari nol vs impor kebiasaan existing.
-5. **Profil comprehensibility (baru, v1.1):** seberapa banyak self-description
-   yang diekspos per tipe model — minimalis ala pi vs blok `<harness>` eksplisit
-   ala ADK-Rust (type-aware: chat sensitif verbosity, reasoning untung strict).
+**Keputusan §10 — SEMUA SUDAH DIPUTUSKAN user (2026-12-21, satu per satu):**
+1. Path build: **(a) prototype Fase 0–2 di pi** — bertahap: Fase 0 (tanpa kode)
+   → validasi hasil kerja nyata → Fase 1 (skill `interview`) → Fase 2 (extension
+   gate + generator blok + hook re-inject).
+2. Depth default interview: **(c) adaptif dengan routing** — scan ledger dulu;
+   konkret & low-ambiguity → Quick (1–2 ronde); ≥2 dimensi berisiko tinggi atau
+   operasi destruktif/production/data → Standard/Deep; ragu → Standard;
+   pilihan eksplisit user selalu menang (R-EL-15).
+3. Cakupan L0: **(c) coding-first + fallback generik** — template `coding` penuh
+   + fallback minimal (scope, definition-of-done, constraint); ledger &
+   Direction Contract data-driven → template jenis baru = lapisan aditif.
+4. Preference profiles: **(a) cold start** — organik dari jawaban interview,
+   versioned, di-approve user; impor eksplisit opsional kelak, bukan default.
+5. Profil comprehensibility: **(c) hybrid type-aware** — blok `<harness>` kecil
+   enumeratif (fakta + gate + safety coverage; ≤6 KiB; byte-stabil;
+   harness-internal only) + introspeksi on-demand (`/harness-info`); diprofil
+   per keluarga model via A/B M14.
 
 **Konteks teknis penting:**
 - Host prototype direncanakan: **pi** (MIT, v1.10.0) di
@@ -47,12 +74,25 @@ draf untuk review user.
 - Insight user yang menjadi dasar L5 (m00014): harness harus **dipahami
   sepenuhnya oleh model** — riset menunjukkan model tidak otomatis paham
   runtime-nya (identity confusion, recognition–execution gap, governance decay,
-  harness-complexity paradox). Solusi spec: R-HM-01..08 (self-description
+  harness-complexity paradox). Solusi spec: R-HM-01..12 (self-description
   ter-generate, identity anchor, introspeksi, tool description = kontrak,
   proximity+pinning+enforcement, verbosity tier-aware, progressive disclosure,
-  kejujuran kapabilitas).
+  kejujuran kapabilitas, trust boundary + source labeling, survival lintas
+  kompaksi + disclosure lossless, clause precedence + negative facts,
+  resolusi tool-call + validasi hasil). Bukti pendukung terkuat:
+  self-report model ≈ acts generatif (Zenodo 10.5281/zenodo.22064442);
+  introspeksi internal hanya ~20% andal (2601.01828); aturan visible dilanggar
+  33–38% tapi satu kalimat precedence membalik 4,2%→91,4% (2610.30571);
+  1/3 tool result dipotong diam-diam (2610.36114); justifikasi teoretis:
+  agent general HARUS punya model prediktif lingkungannya (ICML 2025).
 
-**Cara lanjut di sesi baru:** baca `SPEC-HARNESS.md` §10 + tanya user keputusan
- mana yang diambil, lalu eksekusi. Jangan riset ulang dari nol — `NOTES.md`
- sudah memuat semua temuan (delegasi riset web hanya jika user minta tambahan).
-Jangan mulai prototype sebelum 5 keputusan §10 dijawab user.
+**Cara lanjut di sesi baru:** kelima keputusan §10 sudah dijawab (2026-12-21).
+Progres: **Fase 0 ✓** (`prototype/fase-0/` + dry-run tervalidasi), **Fase 1 ✓
+skill dibangun** (`.agents/skills/interview/`) **+ format pertanyaan baru ✓**
+(opsi+rekomendasi+alasan; tervalidasi via run greenfield →
+`specs/csv-data-export.md` approved; M1–M3 informal ✓). Next: **Fase 2**
+(extension gate R-EL-13 + generator blok `<harness>` + hook re-inject
+pasca-kompaksi R-HM-10). Opsional: validasi pada **tugas nyata** (repo nyata).
+Jangan riset ulang dari nol — `NOTES.md` (§8.10–8.11) dan
+`research/deepdive/` sudah memuat semua temuan (delegasi riset web hanya jika
+user minta tambahan).
