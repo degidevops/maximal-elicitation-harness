@@ -1,2 +1,5 @@
 # Artefak runtime pi (ledger swarm, log worker) — bukan deliverable proyek
 .pi/swarm/
+
+# Sinyal runtime dinamis dari recorder lokal (skema ada di SCHEMA.md)
+evolution/ledger/signals.jsonl

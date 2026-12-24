@@ -34,6 +34,16 @@ prompting + grounding anti-hallucination).
   sendiri" (default semua pertanyaan, bukan hanya fatigue).
 - `specs/csv-data-export.md` — **artefak validasi**: kontrak spec approved
   (tugas greenfield "download data sendiri dalam CSV"; 5 ronde Standard; Fase A✓).
+- `specs/self-evolving-harness.md` — **kontrak L6 approved 2026-12-24** (9 ronde
+  interview Deep; log keputusan lengkap; AC-1..AC-6; 4 asumsi inferred
+  disetujui sebagai default: caps, idle 15 menit / 20 turn / fallback 6 jam,
+  M=10 / N=20, holdout di luar workspace).
+- `SPEC.md`, `PLAN.md`, `AGENTS.md` — **artefak L6 dalam English**: spec L6
+  (arsitektur, L1/L2/L3, R-EV-01..11, risiko, metrik EV-M1..M6), rencana
+  EV-1..EV-4 dengan verifikasi per tahap, aturan proyek <60 baris (ratchet).
+- `.pi/extensions/signal-recorder/` — **kode L6 EV-1**: recorder in-band
+  (tool_error, user_correction, gate_violation, failed_check, rework, checkpoint).
+- `evolution/ledger/` — **kode L6 EV-1**: skema ledger (`SCHEMA.md`) & log sinyal (`signals.jsonl`).
 - `prototype/fase-1/README.md` — Fase 1: cara aktivasi + uji nyata skill.
 - `HANDOFF.md` — file ini.
 
@@ -90,9 +100,12 @@ evaluasi). Spec v1.2 ditulis sebagai draf untuk review user.
 Progres: **Fase 0 ✓** (`prototype/fase-0/` + dry-run tervalidasi), **Fase 1 ✓
 skill dibangun** (`.agents/skills/interview/`) **+ format pertanyaan baru ✓**
 (opsi+rekomendasi+alasan; tervalidasi via run greenfield →
-`specs/csv-data-export.md` approved; M1–M3 informal ✓). Next: **Fase 2**
-(extension gate R-EL-13 + generator blok `<harness>` + hook re-inject
-pasca-kompaksi R-HM-10). Opsional: validasi pada **tugas nyata** (repo nyata).
+`specs/csv-data-export.md` approved; M1–M3 informal ✓). Next: **Fase 2** (extension gate R-EL-13) **atau** — lebih baru (2026-12-24) —
+L6 self-evolving harness.
+**EV-1 SELESAI**: signal recorder + checkpoint di `.pi/extensions/signal-recorder/`
+terverifikasi (11 unit tests pass, zero-behavior-change, dogfooding CLI nyata).
+Tahap berikutnya per `PLAN.md`: **EV-2** (Benchmark runner & baseline di `evolution/bench/`).
+Opsional: validasi pada **tugas nyata** (repo nyata).
 Jangan riset ulang dari nol — `NOTES.md` (§8.10–8.11) dan
 `research/deepdive/` sudah memuat semua temuan (delegasi riset web hanya jika
 user minta tambahan).

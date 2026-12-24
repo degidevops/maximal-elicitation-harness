@@ -10,6 +10,11 @@ mengeluarkan kapabilitas model secara maksimal, dengan tiga lapis:
 3. **Harness Meta-Awareness (L5)** — harness harus *dipahami sepenuhnya oleh
    model itu sendiri*: self-description ter-generate, introspeksi runtime,
    deskripsi tool sebagai kontrak, proximity + pinning untuk aturan.
+4. **Harness Self-Evolution (L6)** — harness *berevolusi secara otonom dari
+   lingkungannya, bukan dari bobot model*: merekam kegagalannya sendiri,
+   mengusulkan patch lewat builder out-of-band, menerapkan hanya jika lolos
+   gate (suite + replay + holdout, tanpa regresi), selalu bisa rollback, dengan
+   konstitusi (L1) yang terkunci dari agent. Spec: `SPEC.md` (English).
 
 ## Isi repo
 
@@ -19,8 +24,14 @@ mengeluarkan kapabilitas model secara maksimal, dengan tiga lapis:
 | `NOTES.md` | Backbone riset — semua temuan terdistilasi dengan angka & sumber (Synopticon, SAGE-Agent, arXiv 2612.09551/2606.22528/2605.26731/2510.22977, Anthropic tool-writing, ADK-Rust, dll); §8.10–8.11 = distilasi deep-dive putaran 3 |
 | `research/deepdive/` | Temuan mentah deep-dive self-comprehensibility (4 sudut paralel: bukti kegagalan runtime, batas introspeksi, pola engineering produksi, teori & evaluasi) — `angle-a-failure-evidence.md`, `angle-b-introspection-limits.md`, `angle-c-engineering-patterns.md`, `angle-d-theory-eval.md` |
 | `prototype/fase-0/` | Artefak Fase 0: AGENTS ratchet, template elicitation, kontrak spec, dry-run validasi |
+| `.pi/extensions/signal-recorder/` | **L6 EV-1**: extension recorder in-band — merekam sinyal kegagalan ke ledger tanpa mengubah perilaku sesi (zero-behavior-change terverifikasi) |
+| `evolution/ledger/` | **L6 EV-1**: skema & berkas ledger sinyal kegagalan & checkpoint (`SCHEMA.md`, `signals.jsonl`) |
 | `.agents/skills/interview/` | **Fase 1**: skill pi `interview` (gerbang elicitation L0) — project-local, ter-discover; format pertanyaan default = opsi A/B/C + rekomendasi & alasan + escape hatch |
 | `specs/csv-data-export.md` | Artefak validasi: kontrak spec **approved** dari run greenfield (validasi format pertanyaan baru) |
+| `specs/self-evolving-harness.md` | **Kontrak L6 self-evolving harness — approved 2026-12-24** (9 ronde interview Deep; log keputusan; AC-1..AC-6; 4 asumsi inferred disetujui sebagai default) |
+| `SPEC.md` | **Spesifikasi L6** (English): arsitektur, tiga lapis mutasi L1/L2/L3, siklus evolusi, R-EV-01..11, risiko, metrik EV-M1..M6 |
+| `PLAN.md` | **Rencana implementasi L6** (English): tata letak file, tahap EV-1 recorder → EV-2 benchmark → EV-3 builder+gate+rollback → EV-4 DoD, trace requirement→tahap |
+| `AGENTS.md` | Aturan proyek untuk agent (English, <60 baris, ratchet): perintah, peta arsitektur, 7 hard constraint + alasan, decision log |
 | `HANDOFF.md` | Status proyek & cara lanjut di sesi baru |
 
 ## Status
@@ -35,4 +46,10 @@ greenfield → `specs/csv-data-export.md` approved; M1–M3 informal ✓).
 Next: **Fase 2** (extension enforcement gate R-EL-13). Opsional: validasi
 pada tugas nyata (repo nyata).
 
-Bahasa dokumen: Indonesia.
+**L6 Self-Evolving Harness (2026-12-24):** kontrak `specs/self-evolving-harness.md`
+**approved**; `SPEC.md` + `PLAN.md` + `AGENTS.md` ditulis (English). **EV-1 delivered**
+(signal recorder extension + ledger schema + 11 unit tests passing + zero-behavior-change
+verified + dogfooded). Next: **EV-2** (benchmark runner & baseline).
+
+Bahasa dokumen: SPEC/PLAN/AGENTS dalam **English**; dokumen riset & handoff
+lama dalam Indonesia. Komunikasi dengan user: Indonesia.
