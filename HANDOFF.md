@@ -106,10 +106,11 @@ skill dibangun** (`.agents/skills/interview/`) **+ format pertanyaan baru ✓**
 (opsi+rekomendasi+alasan; tervalidasi via run greenfield →
 `specs/csv-data-export.md` approved; M1–M3 informal ✓). Next: **Fase 2** (extension gate R-EL-13) **atau** — lebih baru (2026-12-24) —
 L6 self-evolving harness.
-**EV-1 & EV-2 SELESAI**:
+**EV-1, EV-2, EV-3 SELESAI**:
 - EV-1 (recorder in-band + ledger) terverifikasi (11 tests pass, zero-behavior-change).
 - EV-2 (benchmark runner + suite/replay/holdout + anchors + baseline 1.0 noise band 0.0 + add-only test pass).
-Tahap berikutnya per `PLAN.md`: **EV-3** (Builder: propose, admit, gate, apply, roll back).
+- EV-3 (builder pipeline + clustering + L1 admission control + L1 evaluation gate + apply + auto-rollback + caps stop + 7 builder tests pass).
+Tahap berikutnya per `PLAN.md`: **EV-4** (Staged DoD A/C/B, coherence review, reports).
 Jangan riset ulang dari nol — `NOTES.md` (§8.10–8.11) dan
 `research/deepdive/` sudah memuat semua temuan (delegasi riset web hanya jika
 user minta tambahan).

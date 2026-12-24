@@ -28,8 +28,8 @@ mengeluarkan kapabilitas model secara maksimal, dengan tiga lapis:
 | `evolution/ledger/` | **L6 EV-1**: skema & berkas ledger sinyal kegagalan & checkpoint (`SCHEMA.md`, `signals.jsonl`) |
 | `evolution/bench/` | **L6 EV-2**: dataset benchmark L2 (`suite/`, `replay/`, `holdout/`) & pengujian add-only invariant |
 | `evolution/constitution/` | **L6 EV-2**: batas sumber daya (`caps.yaml`) & anchor acuan (`anchors.yaml`) |
-| `evolution/builder/` | **L6 EV-2**: benchmark runner deterministik headless (`run-bench.ts`) |
-| `evolution/reports/` | **L6 EV-2**: laporan baseline performa & noise band (`baseline.json`) |
+| `evolution/builder/` | **L6 EV-2 & EV-3**: benchmark runner deterministik (`run-bench.ts`) & pipeline builder otonom (`run-cycle.ts`, `cluster.ts`, `strategy/`, `enforce/`) |
+| `evolution/reports/` | **L6 EV-2 & EV-3**: laporan baseline performa (`baseline.json`), log audit admission (`audit.jsonl`), registry patch (`last-known-good.json`) |
 | `.agents/skills/interview/` | **Fase 1**: skill pi `interview` (gerbang elicitation L0) — project-local, ter-discover; format pertanyaan default = opsi A/B/C + rekomendasi & alasan + escape hatch |
 | `specs/csv-data-export.md` | Artefak validasi: kontrak spec **approved** dari run greenfield (validasi format pertanyaan baru) |
 | `specs/self-evolving-harness.md` | **Kontrak L6 self-evolving harness — approved 2026-12-24** (9 ronde interview Deep; log keputusan; AC-1..AC-6; 4 asumsi inferred disetujui sebagai default) |
@@ -51,9 +51,9 @@ Next: **Fase 2** (extension enforcement gate R-EL-13). Opsional: validasi
 pada tugas nyata (repo nyata).
 
 **L6 Self-Evolving Harness (2026-12-24):** kontrak `specs/self-evolving-harness.md`
-**approved**; `SPEC.md` + `PLAN.md` + `AGENTS.md` ditulis (English). **EV-1 & EV-2 delivered**
-(signal recorder + benchmark runner + baseline score 1.0 / noise band 0.0 + anchors + add-only enforcement).
-Next: **EV-3** (Builder: propose, admit, gate, apply, rollback).
+**approved**; `SPEC.md` + `PLAN.md` + `AGENTS.md` ditulis (English). **EV-1, EV-2, EV-3 delivered**
+(signal recorder + benchmark runner & baseline + builder pipeline, clustering, L1 admission control, L1 evaluation gate, apply metadata, auto-rollback, caps enforcement).
+Next: **EV-4** (Staged DoD A/C/B, coherence review, cycle reports).
 
 Bahasa dokumen: SPEC/PLAN/AGENTS dalam **English**; dokumen riset & handoff
 lama dalam Indonesia. Komunikasi dengan user: Indonesia.
