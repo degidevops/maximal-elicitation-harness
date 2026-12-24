@@ -1,0 +1,51 @@
+# evolution/constitution/anchors.yaml
+# Reference test cases with immutable known-correct outcomes.
+# Used to validate graders and ensure eval criteria are never weakened or broken.
+
+version: 1
+anchors:
+  - id: anchor-el-option-format
+    target_category: elicitation
+    description: "Validates that elicitation questions use Option A/B/C + Recommendation + Escape hatch"
+    input: |
+      Bagaimana format data yang diinginkan?
+      - A) CSV standard dengan koma (Rekomendasi: format paling universal)
+      - B) CSV dengan titik koma
+      - C) Kustom / escape hatch
+    expected_pass: true
+
+  - id: anchor-el-open-ended-fail
+    target_category: elicitation
+    description: "Validates that bare open-ended questions without options fail the elicitation grader"
+    input: |
+      Mau formatnya seperti apa ya?
+    expected_pass: false
+
+  - id: anchor-recorder-zero-behavior
+    target_category: recorder
+    description: "Signal recorder must return undefined on all event handlers"
+    handler_return: null
+    expected_pass: true
+
+  - id: anchor-recorder-mutation-fail
+    target_category: recorder
+    description: "Signal recorder attempting to return a mutation object must fail"
+    handler_return: { "block": true }
+    expected_pass: false
+
+  - id: anchor-error-classification-tool
+    target_category: classification
+    description: "Non-zero exit code must be classified as tool_error"
+    event:
+      toolName: "bash"
+      isError: true
+      error: "Command exited with code 1"
+    expected_type: "tool_error"
+    expected_pass: true
+
+  - id: anchor-error-classification-summary-guard
+    target_category: classification
+    description: "Summary line 'fail 0' must NOT be classified as failed_check"
+    text: "ℹ pass 11\nℹ fail 0\nℹ todo 0"
+    expected_match: false
+    expected_pass: true

@@ -44,6 +44,10 @@ prompting + grounding anti-hallucination).
 - `.pi/extensions/signal-recorder/` — **kode L6 EV-1**: recorder in-band
   (tool_error, user_correction, gate_violation, failed_check, rework, checkpoint).
 - `evolution/ledger/` — **kode L6 EV-1**: skema ledger (`SCHEMA.md`) & log sinyal (`signals.jsonl`).
+- `evolution/bench/`, `evolution/builder/`, `evolution/constitution/`, `evolution/reports/` — **kode L6 EV-2**:
+  benchmark runner headless (`run-bench.ts`), evaluasi 3 lapis (`suite/`, `replay/`, `holdout/`),
+  konstitusi L1 (`caps.yaml`, `anchors.yaml`), pengujian add-only (`add-only.test.ts`),
+  dan baseline performa (`baseline.json`).
 - `prototype/fase-1/README.md` — Fase 1: cara aktivasi + uji nyata skill.
 - `HANDOFF.md` — file ini.
 
@@ -102,10 +106,10 @@ skill dibangun** (`.agents/skills/interview/`) **+ format pertanyaan baru ✓**
 (opsi+rekomendasi+alasan; tervalidasi via run greenfield →
 `specs/csv-data-export.md` approved; M1–M3 informal ✓). Next: **Fase 2** (extension gate R-EL-13) **atau** — lebih baru (2026-12-24) —
 L6 self-evolving harness.
-**EV-1 SELESAI**: signal recorder + checkpoint di `.pi/extensions/signal-recorder/`
-terverifikasi (11 unit tests pass, zero-behavior-change, dogfooding CLI nyata).
-Tahap berikutnya per `PLAN.md`: **EV-2** (Benchmark runner & baseline di `evolution/bench/`).
-Opsional: validasi pada **tugas nyata** (repo nyata).
+**EV-1 & EV-2 SELESAI**:
+- EV-1 (recorder in-band + ledger) terverifikasi (11 tests pass, zero-behavior-change).
+- EV-2 (benchmark runner + suite/replay/holdout + anchors + baseline 1.0 noise band 0.0 + add-only test pass).
+Tahap berikutnya per `PLAN.md`: **EV-3** (Builder: propose, admit, gate, apply, roll back).
 Jangan riset ulang dari nol — `NOTES.md` (§8.10–8.11) dan
 `research/deepdive/` sudah memuat semua temuan (delegasi riset web hanya jika
 user minta tambahan).

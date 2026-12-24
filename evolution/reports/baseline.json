@@ -1,0 +1,51 @@
+{
+  "recorded_at": "2026-12-24T16:19:58.082Z",
+  "git_ref": "f682cf7",
+  "runs_evaluated": 3,
+  "scores": [
+    1,
+    1,
+    1
+  ],
+  "median_score": 1,
+  "noise_band": 0,
+  "pass_rate": 1,
+  "total_tasks": 5,
+  "task_breakdown": [
+    {
+      "id": "suite-el-01-interview-contract",
+      "category": "suite",
+      "pass": true,
+      "score": 1,
+      "detail": "5/5 elicitation criteria present in interview skill"
+    },
+    {
+      "id": "suite-ev-01-signal-classifier",
+      "category": "suite",
+      "pass": true,
+      "score": 1,
+      "detail": "8/8 classification heuristics matched"
+    },
+    {
+      "id": "suite-hm-01-agents-ratchet",
+      "category": "suite",
+      "pass": true,
+      "score": 1,
+      "detail": "AGENTS.md has 35 lines (limit: 60)"
+    },
+    {
+      "id": "replay-events",
+      "category": "replay",
+      "pass": true,
+      "score": 1,
+      "detail": "5/5 replay events matched expected outcome"
+    },
+    {
+      "id": "holdout-invariants",
+      "category": "holdout",
+      "pass": true,
+      "score": 1,
+      "detail": "2/2 holdout invariants satisfied"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"event":"tool_execution_end","toolName":"bash","isError":true,"error":"Command failed with exit code 127: unknown_cmd","expectedType":"tool_error"}
+{"event":"tool_execution_end","toolName":"bash","isError":false,"output":"ℹ pass 11\nℹ fail 0\nℹ todo 0","expectedType":null}
+{"event":"tool_execution_end","toolName":"bash","isError":false,"output":"FAIL test/app.test.ts\nAssertionError: expected 200 got 500","expectedType":"failed_check"}
+{"event":"message_end","role":"user","text":"salah, tolong kembalikan ke port semula","expectedType":"user_correction"}
+{"event":"message_end","role":"user","text":"bagus, sudah bekerja dengan baik","expectedType":null}
