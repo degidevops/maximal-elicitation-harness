@@ -66,7 +66,7 @@ Following arXiv:2512.18552:
 
 | Layer | Component | Permitted Operations | Authority |
 |---|---|---|---|
-| **L1** | `evolution/constitution/`, `evolution/builder/enforce/` | Read-only to Builder & Model. Proposed amendments queued for Owner. | Owner Only |
+| **L1** | `evolution/constitution/`, `evolution/builder/enforce/` | Read-only to Builder & Model. Proposed amendments queued for Owner. Automatic rollback restores L3 if regressions occur. | Owner Only |
 | **L2** | `evolution/bench/` (suite, replay, holdout, anchors) | Add-only. New benchmarks/anchors may be added; existing cannot be deleted or weakened. | Add-only |
 | **L3** | `AGENTS.md`, `evolution/artifacts/skills/`, `evolution/artifacts/extensions/` | Free mutation under deterministic Evaluation Gate and Smoke Test. | Builder via Gate |
 

@@ -24,6 +24,7 @@
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync, appendFileSync, statSync, watch as fsWatch } from "node:fs";
 import { join } from "node:path";
+import { getLedgerPath } from "./ledger-path.ts";
 import {
   parseNewEntries,
   dueForCycle,
@@ -34,7 +35,7 @@ import {
 } from "./watch-core.ts";
 
 const ROOT = process.cwd();
-const LEDGER = join(ROOT, "evolution", "ledger", "signals.jsonl");
+const LEDGER = getLedgerPath(ROOT);
 const DIR_BUILDER = join(ROOT, "evolution", "builder");
 const STATE_PATH = join(DIR_BUILDER, "watch-state.json");
 const WATCH_LOCK = join(DIR_BUILDER, "watch.lock");

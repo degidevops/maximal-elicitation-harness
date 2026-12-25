@@ -153,7 +153,9 @@ test("zero-behavior-change: all handlers are notification-only (return undefined
 test("zero-behavior-change: ledger receives exactly the expected entries end-to-end", async () => {
   const dir = mkdtempSync(join(tmpdir(), "sr-test-"));
   const prevCwd = process.cwd();
+  const prevEnv = process.env.MCNESS_LOCAL_LEDGER;
   process.chdir(dir);
+  process.env.MCNESS_LOCAL_LEDGER = "1";
   try {
     const handlers = new Map<string, Array<(event: never, ctx: never) => Promise<unknown>>>();
     const mockPi = {
@@ -200,6 +202,8 @@ test("zero-behavior-change: ledger receives exactly the expected entries end-to-
     assert.equal(last.detail.family, "session");
   } finally {
     process.chdir(prevCwd);
+    if (prevEnv !== undefined) process.env.MCNESS_LOCAL_LEDGER = prevEnv;
+    else delete process.env.MCNESS_LOCAL_LEDGER;
   }
 });
 

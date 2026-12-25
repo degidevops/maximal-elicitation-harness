@@ -7,10 +7,10 @@ Roadmap for delivering the Global Autonomous Multi-Artifact Evolution Engine.
 ## 1. Stage Breakdown & TODO Roadmap
 
 ### Stage G1: Global Ledger & Path Abstraction
-- [ ] Refactor `.pi/extensions/signal-recorder/index.ts` to log to `~/.mcness/signals.jsonl` (with fallback to local ledger if env specified).
-- [ ] Symlink / install signal recorder to `~/.pi/agent/extensions/mcness-recorder/` so it records in all terminal directories.
-- [ ] Update `watch-core.ts` and `watch.ts` to read default ledger from `~/.mcness/signals.jsonl`.
-- [ ] Verify unit tests for global path resolution and permission handling.
+- [x] Refactor `.pi/extensions/signal-recorder/index.ts` to log to `~/.mcness/signals.jsonl` (with fallback to local ledger if env specified).
+- [x] Symlink / install signal recorder to `~/.pi/agent/extensions/mcness-recorder/` so it records in all terminal directories.
+- [x] Update `watch-core.ts` and `watch.ts` to read default ledger from `~/.mcness/signals.jsonl`.
+- [x] Verify unit tests for global path resolution and permission handling.
 
 ### Stage G2: Model Routing & LLM Proposal Synthesizer
 - [ ] Create `evolution/constitution/models.json` with primary model and fallback array.

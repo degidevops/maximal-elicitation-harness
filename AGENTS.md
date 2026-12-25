@@ -38,3 +38,4 @@ You are an agent editing the **mcness** project (self-evolving harness for pi co
 - 2026-12-25 — **EV-4 delivered**: coherence review, per-cycle report, DoD C/B validators, 13 builder tests passing. Next: real cycles to reach DoD A/C/B.
 - 2026-12-25 — **Watcher daemon delivered**: `watch-core.ts` + `watch.ts` tails ledger checkpoints out-of-band; auto-spawned via `signal-recorder` on `session_start` with pidfile locks; 33 tests passing.
 - 2026-12-25 — **Pivot to pure mcness delivered**: purged legacy elicitation artifacts; renamed repo and project to `mcness`; added self-evolution architecture benchmark; anchors v2; 33 tests passing.
+- 2026-12-25 — **G1 delivered**: global ledger path abstraction (`~/.mcness/signals.jsonl`), symlink to `~/.pi/agent/extensions/mcness-recorder`, 36 tests passing. Next: G2.

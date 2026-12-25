@@ -1,4 +1,5 @@
 import { readLedger, clusterSignals } from "./cluster.ts";
+import { getLedgerPath } from "./ledger-path.ts";
 import { synthesizeProposal } from "./strategy/propose.ts";
 import { admitCandidate } from "./enforce/admit.ts";
 import { evaluateGate } from "./enforce/gate.ts";
@@ -23,7 +24,7 @@ export async function runEvolutionCycle(options: { dryRun?: boolean; root?: stri
   const notes: string[] = [];
 
   // 1. Read ledger & cluster
-  const entries = readLedger();
+  const entries = readLedger(getLedgerPath(root));
   const clusters = clusterSignals(entries, 2);
   const qualifying = clusters.filter((c) => c.qualifies_for_patch);
 

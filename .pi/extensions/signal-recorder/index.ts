@@ -18,6 +18,7 @@
 
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { homedir } from "node:os";
 import { spawn } from "node:child_process";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import {
@@ -32,10 +33,18 @@ import {
   type CheckpointFamily,
 } from "./core.ts";
 
-const LEDGER_REL = join("evolution", "ledger", "signals.jsonl");
+export function resolveLedgerPath(cwd: string = process.cwd()): string {
+  if (process.env.MCNESS_LEDGER_PATH) {
+    return process.env.MCNESS_LEDGER_PATH;
+  }
+  if (process.env.MCNESS_LOCAL_LEDGER === "1") {
+    return join(cwd, "evolution", "ledger", "signals.jsonl");
+  }
+  return join(homedir(), ".mcness", "signals.jsonl");
+}
 
 export default function (pi: ExtensionAPI) {
-  const ledgerPath = join(process.cwd(), LEDGER_REL);
+  const ledgerPath = resolveLedgerPath(process.cwd());
   const debouncer = new Debouncer();
   const rework = new ReworkTracker();
   const argsByKey = new Map<string, string>(); // toolCallId -> args key
@@ -86,9 +95,10 @@ export default function (pi: ExtensionAPI) {
     // Kill-switch: set EV_WATCHER_AUTOSTART=0 in env.
     if (process.env.EV_WATCHER_AUTOSTART !== "0") {
       try {
-        const watchScript = join(process.cwd(), "evolution", "builder", "watch.ts");
+        const mcnessRoot = process.env.MCNESS_ROOT || join(homedir(), "project", "harness");
+        const watchScript = join(mcnessRoot, "evolution", "builder", "watch.ts");
         const child = spawn(process.execPath, [watchScript], {
-          cwd: process.cwd(),
+          cwd: mcnessRoot,
           detached: true,
           stdio: "ignore",
           env: process.env,

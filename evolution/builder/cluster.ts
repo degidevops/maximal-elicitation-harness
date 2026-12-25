@@ -1,5 +1,6 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { getLedgerPath } from "./ledger-path.ts";
 
 export interface SignalEntry {
   ts: string;
@@ -22,7 +23,7 @@ export interface SignalCluster {
 }
 
 export function readLedger(ledgerPath?: string): SignalEntry[] {
-  const p = ledgerPath ?? join(process.cwd(), "evolution/ledger/signals.jsonl");
+  const p = ledgerPath ?? getLedgerPath();
   if (!existsSync(p)) return [];
   const raw = readFileSync(p, "utf-8");
   const entries: SignalEntry[] = [];

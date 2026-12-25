@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { readLedger } from "./cluster.ts";
 import { reviewCoherence } from "./strategy/coherence.ts";
+import { getLedgerPath } from "./ledger-path.ts";
 
 export interface AuditEntry {
   ts: string;
@@ -37,7 +38,7 @@ function readJsonl<T>(p: string): T[] {
 
 /** Count signals by failure class (type), excluding checkpoints. */
 export function countByFailureClass(root: string): Record<string, number> {
-  const entries = readLedger(join(root, "evolution/ledger/signals.jsonl"));
+  const entries = readLedger(getLedgerPath(root));
   const counts: Record<string, number> = {};
   for (const e of entries) {
     if (e.type === "checkpoint") continue;
@@ -59,7 +60,7 @@ export interface Metrics {
 export function computeMetrics(root: string = process.cwd()): Metrics {
   const audit = readJsonl<AuditEntry>(join(root, "evolution/reports/audit.jsonl"));
   const lkg = readJsonl<LkgEntry>(join(root, "evolution/reports/last-known-good.json"));
-  const signals = readLedger(join(root, "evolution/ledger/signals.jsonl"));
+  const signals = readLedger(getLedgerPath(root));
   const coherence = reviewCoherence(root);
 
   const admitted = audit.filter((a) => a.decision === "ADMIT").length;
@@ -153,7 +154,7 @@ export interface DoDBReport {
 
 export function validateDoDB(root: string = process.cwd()): DoDBReport {
   const audit = readJsonl<AuditEntry>(join(root, "evolution/reports/audit.jsonl"));
-  const signals = readLedger(join(root, "evolution/ledger/signals.jsonl"));
+  const signals = readLedger(getLedgerPath(root));
   const required = 20;
   // Count distinct cycle windows from ledger checkpoints? Use audit batches as cycles proxy.
   const cycles = audit.length;
