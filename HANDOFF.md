@@ -1,73 +1,53 @@
-# HANDOFF.md — mcness (Self-Evolving Coding Agent Harness)
+# HANDOFF.md — mcness (Global Autonomous Evolution Engine)
 
-Dokumen serah terima status pengembangan dan petunjuk kelanjutan proyek **mcness**.
-
----
-
-## 1. Status Terkini (Pivot ke mcness)
-
-Repositori ini telah dibersihkan secara penuh dari artefak lama (legacy elicitation/interview) dan difokuskan **100% murni pada Self-Evolving Harness**.
-
-- **Nama Project & Remote Git**: `mcness` (`https://github.com/degidevops/mcness.git`)
-- **Branch**: `main`
-- **Total Test Suite**: **33 / 33 tests passing** via `node --test`
-  - Extension Signal Recorder: 11 tests
-  - Benchmark & L2 Add-Only: 2 tests
-  - Builder Pipeline & Coherence: 13 tests
-  - Watcher Daemon & Locking: 7 tests
-- **Baseline Benchmark**: 5 tasks (pass rate 1.0, score 1.0, noise band 0.0)
-  - `suite-ev-01-signal-classifier`
-  - `suite-hm-01-agents-ratchet`
-  - `suite-mc-01-self-evolution-contract`
-  - `replay-events`
-  - `holdout-invariants`
+Status serah terima arsitektur dan dokumentasi untuk pengembangan **mcness v2 (Global Autonomous Self-Evolution)**.
 
 ---
 
-## 2. Struktur Repositori Terkini
+## 1. Status Sesi Saat Ini
 
-```
-.
-├── .gitignore
-├── .pi/
-│   └── extensions/
-│       └── signal-recorder/      # In-band recorder pasif (EV-1)
-├── AGENTS.md                     # Aturan harness model-facing (ratchet <= 60 baris)
-├── HANDOFF.md                    # Dokumen ini
-├── PLAN.md                       # Roadmap implementasi & kriteria DoD
-├── README.md                     # Ringkasan arsitektur & panduan eksekusi
-├── SPEC.md                       # Spesifikasi arsitektural L6 self-evolution
-├── evolution/
-│   ├── bench/                    # L2 add-only benchmark suite, replay, holdout
-│   ├── builder/                  # Out-of-band builder, strategy, enforce, watcher
-│   ├── constitution/             # L1 locked anchors.yaml, caps.yaml
-│   ├── ledger/                   # SCHEMA.md & signals.jsonl
-│   └── reports/                  # Baseline, metrics, audit, DoD reports
-└── specs/
-    └── self-evolving-harness.md  # Kontrak konstitusi approved
-```
+- **Sesi Grill**: Selesai 100% dan seluruh keputusan desain telah disepakati.
+- **Dokumen Keputusan & Spesifikasi**:
+  - `docs/decisions/0001-global-autonomous-llm-engine.md` (ADR lengkap hasil interview)
+  - `docs/GLOSSARY.md` (Kamus istilah standar konsep L1/L2/L3, actor, dan lifecycle)
+  - `docs/proposals/0001-autonomous-global-evolution.md` (Proposal teknis v2)
+  - `SPEC.md` (Spesifikasi arsitektural v2 — model routing, smoke test sandbox, multi-artifact)
+  - `PLAN.md` (Roadmap implementasi 4 tahap G1 s/d G4)
+- **Kondisi Test Suite v1 Saat Ini**: **33 / 33 tests passing cleanly**.
 
 ---
 
-## 3. Tahap & Definition of Done (DoD)
+## 2. Peta Kerja Tahap Berikutnya (Roadmap G1–G4)
 
-Kode implementasi pipeline telah lengkap sepenuhnya (EV-1 s/d EV-4 + Watcher Daemon). Siklus selanjutnya berjalan otomatis secara akumulatif seiring penggunaan harness:
+Jika sesi ini terputus atau model berganti, agent berikutnya harus melanjutkan secara berurutan sesuai `PLAN.md`:
 
-- **DoD A (Real Cycle Observation)**: Mengamati satu siklus evolusi nyata di mana error kerja berulang diakumulasi, menghasilkan proposal, lolos evaluasi gerbang, dan diterapkan tanpa regresi.
-- **DoD C (Stability Milestone)**: $M = 10$ patch berurutan diterapkan tanpa adanya regresi atau rollback.
-- **DoD B (Maturity Milestone)**: $N = 20$ siklus evolusi penuh teramati dengan perbaikan metrik keterbacaan dan penurunan tingkat error.
+1. **Tahap G1: Global Ledger & Path Abstraction**
+   - Mengarahkan `signal-recorder` ke ledger terpusat `~/.mcness/signals.jsonl`.
+   - Menginstall/menautkan extension recorder ke `~/.pi/agent/extensions/` agar merekam dari semua direktori coding.
+   - Menyesuaikan `watch-core.ts` & `watch.ts` untuk membaca ledger global secara default.
+
+2. **Tahap G2: Model Routing & LLM Synthesizer**
+   - Membuat `evolution/constitution/models.json` (primary + fallbacks).
+   - Membangun `strategy/propose-llm.ts` yang memanggil `pi -p` headless dengan auto-fallback jika model primer down/timeout.
+   - Menyiapkan antarmuka `ProposalSynthesizer` untuk integrasi masa depan ke `pi-swarm-suite`.
+
+3. **Tahap G3: Multi-Artifact Target & Sandboxed Smoke Test**
+   - Menambahkan generator dan validator untuk `skills/` dan `extensions/`.
+   - Membangun `enforce/smoke.ts` (menjalankan `pi -p --extension` di folder temp untuk membuktikan tidak ada runtime crash).
+
+4. **Tahap G4: Global Deployer & Pruning Lifecycle**
+   - Membangun `enforce/deploy.ts` (sync artefak yang lolos gate ke `~/.pi/agent/skills/` dan `~/.pi/agent/extensions/`).
+   - Membangun `enforce/prune.ts` (siklus pembersihan artefak mati/tidak berguna).
+   - Memperbarui `caps.yaml` (min-gap 45m, max 1 patch/cycle, max 6 cycles/day).
 
 ---
 
-## 4. Cara Menjalankan & Memverifikasi
+## 3. Perintah Verifikasi Cepat
 
 ```bash
-# 1. Jalankan seluruh unit & integration test
+# Jalankan seluruh test suite yang ada
 node --test .pi/extensions/signal-recorder/test/ evolution/bench/test/ evolution/builder/test/
 
-# 2. Jalankan benchmark suite
+# Jalankan benchmark deterministik
 node evolution/builder/run-bench.ts
-
-# 3. Jalankan watcher secara manual dalam mode periksa
-node evolution/builder/watch.ts --if-due --dry-run
 ```
