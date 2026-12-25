@@ -23,17 +23,17 @@ Roadmap for delivering the Global Autonomous Multi-Artifact Evolution Engine.
 - [x] Add unit tests simulating model fallback and JSON parsing recovery.
 
 ### Stage G3: Multi-Artifact Target Generator & Validator
-- [ ] Add target support for:
+- [x] Add target support for:
   - Rules: `AGENTS.md`
   - Skills: `evolution/artifacts/skills/<name>/SKILL.md`
   - Extensions: `evolution/artifacts/extensions/<name>/index.ts`
-- [ ] Implement `enforce/validate-artifact.ts`:
+- [x] Implement `enforce/validate-artifact.ts`:
   - Skill frontmatter schema check.
   - Extension syntax validation (`node --check`).
-- [ ] Create `enforce/smoke.ts`:
+- [x] Create `enforce/smoke.ts`:
   - Spin up isolated temporary sandbox (`mkdtempSync`).
   - Run `pi -p --extension <candidate> "ping"` to prove zero-crash loading.
-- [ ] Update evaluation gate (`enforce/gate.ts`) to require passing deterministic benchmarks AND the smoke test.
+- [x] Update evaluation gate (`enforce/gate.ts`) to require passing deterministic benchmarks AND the smoke test.
 
 ### Stage G4: Global Deployer & Pruning Lifecycle
 - [ ] Create `enforce/deploy.ts`:

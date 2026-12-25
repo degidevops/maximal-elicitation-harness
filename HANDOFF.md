@@ -13,14 +13,12 @@ Status serah terima arsitektur dan dokumentasi untuk pengembangan **mcness v2 (G
   - `docs/proposals/0001-autonomous-global-evolution.md` (Proposal teknis v2)
   - `SPEC.md` (Spesifikasi arsitektural v2 — model routing, smoke test sandbox, multi-artifact)
   - `PLAN.md` (Roadmap implementasi 4 tahap G1 s/d G4)
-- **Kondisi Test Suite v1 Saat Ini**: **42 / 42 tests passing cleanly**.
-- **Stage G2 Delivered**:
-  - `evolution/constitution/models.json` (primary + fallback array + timeout).
-  - `evolution/builder/strategy/synthesizer-interface.ts` (`ProposalSynthesizer` interface).
-  - `evolution/builder/strategy/prompt.ts` (autonomous evolution synthesis prompt).
-  - `evolution/builder/strategy/propose-llm.ts` (`HeadlessPiSynthesizer` with automated fallback routing & JSON recovery).
-  - Integrated into `run-cycle.ts`.
-  - 42 tests passing cleanly. Next: G3 (Multi-Artifact Target Generator & Smoke Test Sandbox).
+- **Kondisi Test Suite v1 Saat Ini**: **48 / 48 tests passing cleanly**.
+- **Stage G3 Delivered**:
+  - `evolution/builder/enforce/validate-artifact.ts` (static frontmatter check for skills, `node --check` syntax validator for extensions, and line budget check for `AGENTS.md`).
+  - `evolution/builder/enforce/smoke.ts` (sandboxed zero-crash extension load tester via `pi -p --extension`).
+  - Integrated into `enforce/gate.ts` and `run-cycle.ts`.
+  - 48 tests passing cleanly. Next: G4 (Global Deployer & Pruning Lifecycle).
 
 ---
 

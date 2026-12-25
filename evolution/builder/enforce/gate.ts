@@ -1,4 +1,7 @@
 import type { BenchRunSummary } from "../run-bench.ts";
+import type { CandidateProposal } from "../strategy/propose.ts";
+import { validateProposalArtifacts } from "./validate-artifact.ts";
+import { runSmokeTest, type SmokeRunner } from "./smoke.ts";
 
 export interface GateDecision {
   passed: boolean;
@@ -10,9 +13,24 @@ export interface GateDecision {
 export function evaluateGate(
   beforeSummary: BenchRunSummary,
   afterSummary: BenchRunSummary,
-  noiseBand: number = 0.0
+  noiseBand: number = 0.0,
+  candidate?: CandidateProposal,
+  smokeRunner?: SmokeRunner
 ): GateDecision {
   const reasons: string[] = [];
+
+  // Criterion 0: Candidate artifact validation & smoke test (Gate G3)
+  if (candidate) {
+    const artifactValidation = validateProposalArtifacts(candidate);
+    if (!artifactValidation.valid) {
+      reasons.push(...artifactValidation.reasons);
+    }
+
+    const smokeResult = runSmokeTest(candidate, smokeRunner);
+    if (!smokeResult.passed) {
+      reasons.push(...smokeResult.reasons);
+    }
+  }
 
   // Criterion 1: Overall pass rate must not decrease
   if (afterSummary.pass_rate < beforeSummary.pass_rate) {

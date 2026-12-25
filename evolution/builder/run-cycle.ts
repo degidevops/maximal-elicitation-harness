@@ -76,7 +76,7 @@ export async function runEvolutionCycle(options: CycleOptions = {}): Promise<Cyc
 
     // Run gate
     const afterBench = await runBench("HEAD");
-    const gateDecision = evaluateGate(baseline, afterBench, 0.0);
+    const gateDecision = evaluateGate(baseline, afterBench, 0.0, proposal);
     if (!gateDecision.passed) {
       rejectedCount++;
       notes.push(`Candidate ${proposal.id} REJECTED by evaluation gate: ${gateDecision.reasons.join("; ")}`);
