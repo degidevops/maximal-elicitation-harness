@@ -36,14 +36,14 @@ Roadmap for delivering the Global Autonomous Multi-Artifact Evolution Engine.
 - [x] Update evaluation gate (`enforce/gate.ts`) to require passing deterministic benchmarks AND the smoke test.
 
 ### Stage G4: Global Deployer & Pruning Lifecycle
-- [ ] Create `enforce/deploy.ts`:
+- [x] Create `enforce/deploy.ts`:
   - Atomic copy/sync of approved skills to `~/.pi/agent/skills/<name>/`.
   - Atomic copy/sync of approved extensions to `~/.pi/agent/extensions/<name>/`.
   - Write non-blocking notification file/broadcast for live sessions.
-- [ ] Create `enforce/prune.ts`:
+- [x] Create `enforce/prune.ts`:
   - Track artifact utility metrics (EV-M7).
   - Decommission dead or regression-inducing skills/extensions after $K$ cycles.
-- [ ] Update caps in `evolution/constitution/caps.yaml` (min-gap 45m, max 1 patch/cycle, max 6 cycles/day).
+- [x] Update caps in `evolution/constitution/caps.yaml` (min-gap 45m, max 1 patch/cycle, max 6 cycles/day).
 
 ---
 

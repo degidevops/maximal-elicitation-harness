@@ -13,12 +13,12 @@ Status serah terima arsitektur dan dokumentasi untuk pengembangan **mcness v2 (G
   - `docs/proposals/0001-autonomous-global-evolution.md` (Proposal teknis v2)
   - `SPEC.md` (Spesifikasi arsitektural v2 — model routing, smoke test sandbox, multi-artifact)
   - `PLAN.md` (Roadmap implementasi 4 tahap G1 s/d G4)
-- **Kondisi Test Suite v1 Saat Ini**: **48 / 48 tests passing cleanly**.
-- **Stage G3 Delivered**:
-  - `evolution/builder/enforce/validate-artifact.ts` (static frontmatter check for skills, `node --check` syntax validator for extensions, and line budget check for `AGENTS.md`).
-  - `evolution/builder/enforce/smoke.ts` (sandboxed zero-crash extension load tester via `pi -p --extension`).
-  - Integrated into `enforce/gate.ts` and `run-cycle.ts`.
-  - 48 tests passing cleanly. Next: G4 (Global Deployer & Pruning Lifecycle).
+- **Kondisi Test Suite v1 & v2 Saat Ini**: **50 / 50 tests passing cleanly**.
+- **Stage G4 Delivered**:
+  - `evolution/builder/enforce/deploy.ts`: Global atomic sync of approved multi-artifacts to `~/.pi/agent/skills/` and `~/.pi/agent/extensions/`, plus non-blocking event broadcast in `~/.mcness/notifications.jsonl`.
+  - `evolution/builder/enforce/prune.ts`: Decommissions dead or regression-attributed artifacts based on utility registry.
+  - Updated `evolution/constitution/caps.yaml` with v2 limits (min-gap 45m, max 1 patch/cycle, max 6 cycles/day).
+  - All roadmap stages G1, G2, G3, G4 100% complete and passing.
 
 ---
 

@@ -7,6 +7,7 @@ import { evaluateGate } from "./enforce/gate.ts";
 import { runBench } from "./run-bench.ts";
 import { applyPatchCommit } from "./enforce/apply.ts";
 import { executeRollback } from "./enforce/rollback.ts";
+import { deployCandidate } from "./enforce/deploy.ts";
 
 export interface CycleReport {
   timestamp: string;
@@ -88,6 +89,11 @@ export async function runEvolutionCycle(options: CycleOptions = {}): Promise<Cyc
     if (applyRes.success) {
       appliedCount++;
       notes.push(`Candidate ${proposal.id} successfully APPLIED: commit ${applyRes.commitHash}`);
+      // Deploy approved multi-artifacts globally to ~/.pi/agent/
+      const deployRes = deployCandidate(proposal);
+      if (deployRes.deployed) {
+        notes.push(`Candidate ${proposal.id} DEPLOYED ${deployRes.deployed_artifacts.length} artifact(s) globally to pi agent`);
+      }
     } else {
       rejectedCount++;
       notes.push(`Candidate ${proposal.id} apply failed: ${applyRes.error}`);
