@@ -13,12 +13,14 @@ Status serah terima arsitektur dan dokumentasi untuk pengembangan **mcness v2 (G
   - `docs/proposals/0001-autonomous-global-evolution.md` (Proposal teknis v2)
   - `SPEC.md` (Spesifikasi arsitektural v2 — model routing, smoke test sandbox, multi-artifact)
   - `PLAN.md` (Roadmap implementasi 4 tahap G1 s/d G4)
-- **Kondisi Test Suite v1 Saat Ini**: **33 / 33 tests passing cleanly**.
-- **Stage G1 Delivered**:
-  - Global ledger path helper `evolution/builder/ledger-path.ts` (`~/.mcness/signals.jsonl` default with `MCNESS_LOCAL_LEDGER=1` and `MCNESS_LEDGER_PATH` overrides).
-  - Recorder updated and symlinked to `~/.pi/agent/extensions/mcness-recorder`.
-  - Builder & watcher updated to consume global ledger.
-  - 36 tests passing cleanly. Next: G2 (Model Routing & LLM Synthesizer).
+- **Kondisi Test Suite v1 Saat Ini**: **42 / 42 tests passing cleanly**.
+- **Stage G2 Delivered**:
+  - `evolution/constitution/models.json` (primary + fallback array + timeout).
+  - `evolution/builder/strategy/synthesizer-interface.ts` (`ProposalSynthesizer` interface).
+  - `evolution/builder/strategy/prompt.ts` (autonomous evolution synthesis prompt).
+  - `evolution/builder/strategy/propose-llm.ts` (`HeadlessPiSynthesizer` with automated fallback routing & JSON recovery).
+  - Integrated into `run-cycle.ts`.
+  - 42 tests passing cleanly. Next: G3 (Multi-Artifact Target Generator & Smoke Test Sandbox).
 
 ---
 

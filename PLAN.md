@@ -13,14 +13,14 @@ Roadmap for delivering the Global Autonomous Multi-Artifact Evolution Engine.
 - [x] Verify unit tests for global path resolution and permission handling.
 
 ### Stage G2: Model Routing & LLM Proposal Synthesizer
-- [ ] Create `evolution/constitution/models.json` with primary model and fallback array.
-- [ ] Create `evolution/builder/strategy/propose-llm.ts`:
+- [x] Create `evolution/constitution/models.json` with primary model and fallback array.
+- [x] Create `evolution/builder/strategy/propose-llm.ts`:
   - Build prompt containing clustered error signature, logs, and current harness catalog.
   - Execute `pi -p` in headless mode targeting primary model.
   - Catch timeouts/rate-limits and automatically iterate through fallbacks.
   - Validate and parse structured JSON proposal.
-- [ ] Implement `ProposalSynthesizer` interface to enable seamless future adapter swap for `pi-swarm-suite`.
-- [ ] Add unit tests simulating model fallback and JSON parsing recovery.
+- [x] Implement `ProposalSynthesizer` interface to enable seamless future adapter swap for `pi-swarm-suite`.
+- [x] Add unit tests simulating model fallback and JSON parsing recovery.
 
 ### Stage G3: Multi-Artifact Target Generator & Validator
 - [ ] Add target support for:

@@ -1,6 +1,7 @@
 import { readLedger, clusterSignals } from "./cluster.ts";
 import { getLedgerPath } from "./ledger-path.ts";
 import { synthesizeProposal } from "./strategy/propose.ts";
+import type { ProposalSynthesizer } from "./strategy/synthesizer-interface.ts";
 import { admitCandidate } from "./enforce/admit.ts";
 import { evaluateGate } from "./enforce/gate.ts";
 import { runBench } from "./run-bench.ts";
@@ -19,7 +20,13 @@ export interface CycleReport {
   notes: string[];
 }
 
-export async function runEvolutionCycle(options: { dryRun?: boolean; root?: string } = {}): Promise<CycleReport> {
+export interface CycleOptions {
+  dryRun?: boolean;
+  root?: string;
+  synthesizer?: ProposalSynthesizer;
+}
+
+export async function runEvolutionCycle(options: CycleOptions = {}): Promise<CycleReport> {
   const root = options.root ?? process.cwd();
   const notes: string[] = [];
 
@@ -49,7 +56,7 @@ export async function runEvolutionCycle(options: { dryRun?: boolean; root?: stri
 
   // 3. Process qualifying clusters
   for (const cluster of qualifying) {
-    const proposal = synthesizeProposal(cluster);
+    const proposal = options.synthesizer ? await options.synthesizer.synthesize(cluster) : synthesizeProposal(cluster);
     if (!proposal) continue;
     proposalsGenerated++;
 

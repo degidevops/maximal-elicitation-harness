@@ -1,0 +1,9 @@
+{
+  "primary": "vsllm/gemini-4-carbon",
+  "fallbacks": [
+    "anthropic/claude-3-5-sonnet",
+    "openai/gpt-4o"
+  ],
+  "timeout_seconds": 90,
+  "max_retries": 2
+}
