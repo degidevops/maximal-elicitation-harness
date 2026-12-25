@@ -1,0 +1,7 @@
+{
+  "required_patches": 10,
+  "applied_patches": 0,
+  "zero_regressions": true,
+  "status": "pending",
+  "detail": "0/10 applied patches; 0 regressions recorded"
+}

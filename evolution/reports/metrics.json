@@ -1,0 +1,36 @@
+{
+  "EV_M1_cycle_liveness": {
+    "first_repeated_signal": "2026-12-24T15:18:44.174Z",
+    "last_gate_decision": "2026-12-24T16:27:18.017Z",
+    "seconds": 4114
+  },
+  "EV_M2_proposal_pass_rate": {
+    "applied": 0,
+    "proposed": 2,
+    "rate": 0
+  },
+  "EV_M3_regression_count": {
+    "applied_patches": 0,
+    "rolled_back": 0
+  },
+  "EV_M4_correction_delta": {
+    "user_corrections": 0
+  },
+  "EV_M5_cycle_cost": {
+    "caps": {
+      "tokens_per_cycle": 200000,
+      "minutes_per_cycle": 30
+    },
+    "recorded_tokens": null,
+    "recorded_minutes": null
+  },
+  "EV_M6_comprehensibility": {
+    "agents_lines": 36,
+    "budget": 60,
+    "pct_rules_with_reason_and_trace": 100
+  },
+  "M1_M8_inherited": {
+    "note": "M1–M8 measured on task evaluations per SPEC-HARNESS.md §Metrics; not instrumented by L6 cycles yet",
+    "defined_in": "SPEC-HARNESS.md"
+  }
+}

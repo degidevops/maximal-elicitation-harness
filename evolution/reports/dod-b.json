@@ -1,0 +1,13 @@
+{
+  "required_cycles": 20,
+  "cycles_observed": 8,
+  "pass_rate": 0.25,
+  "correction_delta": {
+    "user_corrections": 0
+  },
+  "m1_m8_delta": {
+    "note": "M1–M8 require task-run instrumentation; see SPEC-HARNESS.md"
+  },
+  "status": "pending",
+  "detail": "8/20 cycles observed; admission pass rate 25.0%"
+}
