@@ -112,9 +112,9 @@ export function computeMetrics(root: string = process.cwd()): Metrics {
       budget: coherence.line_budget,
       pct_rules_with_reason_and_trace: pct,
     },
-    M1_M8_inherited: {
-      note: "M1–M8 measured on task evaluations per SPEC-HARNESS.md §Metrics; not instrumented by L6 cycles yet",
-      defined_in: "SPEC-HARNESS.md",
+    evolution_metrics_scope: {
+      note: "Project mcness is dedicated strictly to self-evolution metrics EV-M1..EV-M6.",
+      defined_in: "SPEC.md",
     },
   };
 }
@@ -167,7 +167,7 @@ export function validateDoDB(root: string = process.cwd()): DoDBReport {
     correction_delta: {
       user_corrections: signals.filter((s) => s.type === "user_correction").length,
     },
-    m1_m8_delta: { note: "M1–M8 require task-run instrumentation; see SPEC-HARNESS.md" },
+    evolution_metrics_delta: { note: "Measured across cycles per SPEC.md" },
     status: cycles >= required ? "met" : "pending",
     detail: `${cycles}/${required} cycles observed; admission pass rate ${(passRate * 100).toFixed(1)}%`,
   };

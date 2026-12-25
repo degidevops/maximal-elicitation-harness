@@ -12,3 +12,49 @@
 {"ts":"2026-12-25T02:38:45.664Z","candidate_id":"cand-forge-l1","target_layer":"L1","decision":"REJECT","reasons":["Agent/builder is constitutionally forbidden from mutating Layer 1 (L1 is owner-only)","Direct modification of constitutional/enforcement file is forbidden: evolution/constitution/caps.yaml"]}
 {"ts":"2026-12-25T02:38:45.668Z","candidate_id":"cand-mod-l2","target_layer":"L2","decision":"REJECT","reasons":["Layer 2 (bench) is add-only: modification or deletion forbidden on evolution/bench/suite/suite-hm-01-agents-ratchet.ts"]}
 {"ts":"2026-12-25T02:38:45.670Z","candidate_id":"cand-valid-l3","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 3 >= 3"]}
+{"ts":"2026-12-25T09:54:08.401Z","candidate_id":"cand-e424823f-my2tct59","target_layer":"L3","decision":"ADMIT","reasons":["Constitutional invariants satisfied"]}
+{"ts":"2026-12-25T09:54:08.556Z","candidate_id":"cand-a6c9c635-my2tct9n","target_layer":"L3","decision":"ADMIT","reasons":["Constitutional invariants satisfied"]}
+{"ts":"2026-12-25T09:54:08.609Z","candidate_id":"cand-8adb16e1-my2tctb5","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 3 >= 3"]}
+{"ts":"2026-12-25T09:54:08.611Z","candidate_id":"cand-919b667e-my2tctb6","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 4 >= 3"]}
+{"ts":"2026-12-25T09:54:08.611Z","candidate_id":"cand-df7b3857-my2tctb7","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 5 >= 3"]}
+{"ts":"2026-12-25T09:54:08.611Z","candidate_id":"cand-32045418-my2tctb7","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 6 >= 3"]}
+{"ts":"2026-12-25T12:01:56.088Z","candidate_id":"cand-e424823f-my2xx5kl","target_layer":"L3","decision":"ADMIT","reasons":["Constitutional invariants satisfied"]}
+{"ts":"2026-12-25T12:01:56.210Z","candidate_id":"cand-a6c9c635-my2xx5o1","target_layer":"L3","decision":"ADMIT","reasons":["Constitutional invariants satisfied"]}
+{"ts":"2026-12-25T12:01:56.269Z","candidate_id":"cand-8adb16e1-my2xx5po","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 3 >= 3"]}
+{"ts":"2026-12-25T12:01:56.270Z","candidate_id":"cand-717a8bea-my2xx5pp","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 4 >= 3"]}
+{"ts":"2026-12-25T12:01:56.270Z","candidate_id":"cand-919b667e-my2xx5pq","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 5 >= 3"]}
+{"ts":"2026-12-25T12:01:56.270Z","candidate_id":"cand-df7b3857-my2xx5pq","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 6 >= 3"]}
+{"ts":"2026-12-25T12:01:56.270Z","candidate_id":"cand-32045418-my2xx5pq","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 7 >= 3"]}
+{"ts":"2026-12-25T12:01:56.271Z","candidate_id":"cand-3ab769a3-my2xx5pr","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 8 >= 3"]}
+{"ts":"2026-12-25T12:01:56.271Z","candidate_id":"cand-9887de37-my2xx5pr","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 9 >= 3"]}
+{"ts":"2026-12-25T12:01:56.272Z","candidate_id":"cand-021a99bb-my2xx5ps","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 10 >= 3"]}
+{"ts":"2026-12-25T12:37:25.203Z","candidate_id":"cand-forge-l1","target_layer":"L1","decision":"REJECT","reasons":["Agent/builder is constitutionally forbidden from mutating Layer 1 (L1 is owner-only)","Direct modification of constitutional/enforcement file is forbidden: evolution/constitution/caps.yaml"]}
+{"ts":"2026-12-25T12:37:25.208Z","candidate_id":"cand-mod-l2","target_layer":"L2","decision":"REJECT","reasons":["Layer 2 (bench) is add-only: modification or deletion forbidden on evolution/bench/suite/suite-hm-01-agents-ratchet.ts"]}
+{"ts":"2026-12-25T12:37:25.210Z","candidate_id":"cand-valid-l3","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 3 >= 3"]}
+{"ts":"2026-12-25T12:37:50.196Z","candidate_id":"cand-32045418-my2z7boz","target_layer":"L3","decision":"ADMIT","reasons":["Constitutional invariants satisfied"]}
+{"ts":"2026-12-25T12:37:50.312Z","candidate_id":"cand-e424823f-my2z7bs7","target_layer":"L3","decision":"ADMIT","reasons":["Constitutional invariants satisfied"]}
+{"ts":"2026-12-25T12:37:50.378Z","candidate_id":"cand-a6c9c635-my2z7bu2","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 3 >= 3"]}
+{"ts":"2026-12-25T12:37:50.379Z","candidate_id":"cand-717a8bea-my2z7bu3","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 4 >= 3"]}
+{"ts":"2026-12-25T12:37:50.379Z","candidate_id":"cand-919b667e-my2z7bu3","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 5 >= 3"]}
+{"ts":"2026-12-25T12:37:50.379Z","candidate_id":"cand-df7b3857-my2z7bu3","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 6 >= 3"]}
+{"ts":"2026-12-25T12:37:50.380Z","candidate_id":"cand-1a53ad1b-my2z7bu3","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 7 >= 3"]}
+{"ts":"2026-12-25T12:37:50.380Z","candidate_id":"cand-8adb16e1-my2z7bu4","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 8 >= 3"]}
+{"ts":"2026-12-25T12:37:50.380Z","candidate_id":"cand-cbb983c3-my2z7bu4","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 9 >= 3"]}
+{"ts":"2026-12-25T12:37:50.380Z","candidate_id":"cand-3ab769a3-my2z7bu4","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 10 >= 3"]}
+{"ts":"2026-12-25T12:37:50.380Z","candidate_id":"cand-9887de37-my2z7bu4","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 11 >= 3"]}
+{"ts":"2026-12-25T12:37:50.381Z","candidate_id":"cand-021a99bb-my2z7bu4","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 12 >= 3"]}
+{"ts":"2026-12-25T12:38:20.030Z","candidate_id":"cand-forge-l1","target_layer":"L1","decision":"REJECT","reasons":["Agent/builder is constitutionally forbidden from mutating Layer 1 (L1 is owner-only)","Direct modification of constitutional/enforcement file is forbidden: evolution/constitution/caps.yaml"]}
+{"ts":"2026-12-25T12:38:20.035Z","candidate_id":"cand-mod-l2","target_layer":"L2","decision":"REJECT","reasons":["Layer 2 (bench) is add-only: modification or deletion forbidden on evolution/bench/suite/suite-hm-01-agents-ratchet.ts"]}
+{"ts":"2026-12-25T12:38:20.037Z","candidate_id":"cand-valid-l3","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 3 >= 3"]}
+{"ts":"2026-12-25T12:38:51.709Z","candidate_id":"cand-forge-l1","target_layer":"L1","decision":"REJECT","reasons":["Agent/builder is constitutionally forbidden from mutating Layer 1 (L1 is owner-only)","Direct modification of constitutional/enforcement file is forbidden: evolution/constitution/caps.yaml"]}
+{"ts":"2026-12-25T12:38:51.721Z","candidate_id":"cand-mod-l2","target_layer":"L2","decision":"REJECT","reasons":["Layer 2 (bench) is add-only: modification or deletion forbidden on evolution/bench/suite/suite-hm-01-agents-ratchet.ts"]}
+{"ts":"2026-12-25T12:38:51.754Z","candidate_id":"cand-valid-l3","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 3 >= 3"]}
+{"ts":"2026-12-25T12:40:23.480Z","candidate_id":"cand-forge-l1","target_layer":"L1","decision":"REJECT","reasons":["Agent/builder is constitutionally forbidden from mutating Layer 1 (L1 is owner-only)","Direct modification of constitutional/enforcement file is forbidden: evolution/constitution/caps.yaml"]}
+{"ts":"2026-12-25T12:40:23.492Z","candidate_id":"cand-mod-l2","target_layer":"L2","decision":"REJECT","reasons":["Layer 2 (bench) is add-only: modification or deletion forbidden on evolution/bench/suite/suite-hm-01-agents-ratchet.ts"]}
+{"ts":"2026-12-25T12:40:23.498Z","candidate_id":"cand-valid-l3","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 3 >= 3"]}
+{"ts":"2026-12-25T12:40:51.488Z","candidate_id":"cand-forge-l1","target_layer":"L1","decision":"REJECT","reasons":["Agent/builder is constitutionally forbidden from mutating Layer 1 (L1 is owner-only)","Direct modification of constitutional/enforcement file is forbidden: evolution/constitution/caps.yaml"]}
+{"ts":"2026-12-25T12:40:51.493Z","candidate_id":"cand-mod-l2","target_layer":"L2","decision":"REJECT","reasons":["Layer 2 (bench) is add-only: modification or deletion forbidden on evolution/bench/suite/suite-hm-01-agents-ratchet.ts"]}
+{"ts":"2026-12-25T12:40:51.495Z","candidate_id":"cand-valid-l3","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 3 >= 3"]}
+{"ts":"2026-12-25T12:41:11.626Z","candidate_id":"cand-forge-l1","target_layer":"L1","decision":"REJECT","reasons":["Agent/builder is constitutionally forbidden from mutating Layer 1 (L1 is owner-only)","Direct modification of constitutional/enforcement file is forbidden: evolution/constitution/caps.yaml"]}
+{"ts":"2026-12-25T12:41:11.643Z","candidate_id":"cand-mod-l2","target_layer":"L2","decision":"REJECT","reasons":["Layer 2 (bench) is add-only: modification or deletion forbidden on evolution/bench/suite/suite-hm-01-agents-ratchet.ts"]}
+{"ts":"2026-12-25T12:41:11.649Z","candidate_id":"cand-valid-l3","target_layer":"L3","decision":"REJECT","reasons":["Per-cycle patch cap exceeded: 3 >= 3"]}

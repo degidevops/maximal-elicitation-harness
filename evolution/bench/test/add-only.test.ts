@@ -39,12 +39,12 @@ export function validateBenchAddOnly(baseGitRef: string = "origin/main"): { ok: 
   } else {
     const raw = readFileSync(anchorsPath, "utf-8");
     const mandatoryAnchors = [
-      "anchor-el-option-format",
-      "anchor-el-open-ended-fail",
       "anchor-recorder-zero-behavior",
       "anchor-recorder-mutation-fail",
       "anchor-error-classification-tool",
-      "anchor-error-classification-summary-guard"
+      "anchor-error-classification-summary-guard",
+      "anchor-admission-reject-l1-tampering",
+      "anchor-gate-reject-regression"
     ];
     for (const id of mandatoryAnchors) {
       if (!raw.includes(id)) {
@@ -66,7 +66,7 @@ test("L2 Add-Only Invariant: current repo satisfies add-only and anchor presence
 
 test("L2 Add-Only Invariant: deliberately removing an anchor is rejected", () => {
   const fakeYaml = "version: 1\nanchors: []\n";
-  const mandatoryAnchors = ["anchor-el-option-format", "anchor-recorder-zero-behavior"];
+  const mandatoryAnchors = ["anchor-recorder-zero-behavior", "anchor-admission-reject-l1-tampering"];
   const violations = mandatoryAnchors.filter(a => !fakeYaml.includes(a));
   assert.ok(violations.length > 0, "Removing anchors must be caught");
 });

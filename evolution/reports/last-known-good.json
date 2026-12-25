@@ -1,0 +1,11 @@
+[
+  {
+    "patch_id": "cand-e424823f-my2tct59",
+    "applied_at": "2026-12-25T09:54:08.554Z",
+    "git_commit": "160c5b284ec4b85d3dc62851ef96a7e44339cd11",
+    "trigger_signature": "e424823f",
+    "before_score": 1,
+    "after_score": 1,
+    "description": "Mitigate repeated tool_error (signature e424823f)"
+  }
+]

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync, readFileSync, existsSync, unlinkSync, openSync, writeSync as fsWriteSync, closeSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, unlinkSync, openSync, writeSync as fsWriteSync, closeSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
@@ -118,14 +118,18 @@ test("watch-core: releaseLock on a missing lock is a clean no-op", () => {
 });
 
 test("watch daemon: --if-due single shot exits cleanly on an empty ledger tail", async () => {
+  const tmp = mkdtempSync(join(tmpdir(), "watch-cli-"));
+  mkdirSync(join(tmp, "evolution", "builder"), { recursive: true });
+  mkdirSync(join(tmp, "evolution", "ledger"), { recursive: true });
+
   const res = await new Promise<{ code: number | null }>((resolve) => {
-    const c = spawn(process.execPath, ["evolution/builder/watch.ts", "--if-due", "--dry-run"], {
-      cwd: process.cwd(),
+    const c = spawn(process.execPath, [join(process.cwd(), "evolution/builder/watch.ts"), "--if-due", "--dry-run"], {
+      cwd: tmp,
       stdio: "ignore",
     });
     c.on("exit", (code) => resolve({ code }));
   });
   assert.equal(res.code, 0, "--if-due must exit 0 when nothing is due");
   // watcher must not leave a stale lock behind
-  assert.equal(existsSync("evolution/builder/watch.lock"), false, "watch.lock must be released on exit");
+  assert.equal(existsSync(join(tmp, "evolution/builder/watch.lock")), false, "watch.lock must be released on exit");
 });

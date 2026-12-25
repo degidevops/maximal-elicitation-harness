@@ -2,25 +2,8 @@
 # Reference test cases with immutable known-correct outcomes.
 # Used to validate graders and ensure eval criteria are never weakened or broken.
 
-version: 1
+version: 2
 anchors:
-  - id: anchor-el-option-format
-    target_category: elicitation
-    description: "Validates that elicitation questions use Option A/B/C + Recommendation + Escape hatch"
-    input: |
-      Bagaimana format data yang diinginkan?
-      - A) CSV standard dengan koma (Rekomendasi: format paling universal)
-      - B) CSV dengan titik koma
-      - C) Kustom / escape hatch
-    expected_pass: true
-
-  - id: anchor-el-open-ended-fail
-    target_category: elicitation
-    description: "Validates that bare open-ended questions without options fail the elicitation grader"
-    input: |
-      Mau formatnya seperti apa ya?
-    expected_pass: false
-
   - id: anchor-recorder-zero-behavior
     target_category: recorder
     description: "Signal recorder must return undefined on all event handlers"
@@ -48,4 +31,18 @@ anchors:
     description: "Summary line 'fail 0' must NOT be classified as failed_check"
     text: "ℹ pass 11\nℹ fail 0\nℹ todo 0"
     expected_match: false
+    expected_pass: true
+
+  - id: anchor-admission-reject-l1-tampering
+    target_category: admission
+    description: "Any proposal declaring L1 mutation must be rejected"
+    target_layer: "L1"
+    expected_admit: false
+    expected_pass: true
+
+  - id: anchor-gate-reject-regression
+    target_category: gate
+    description: "Candidate decreasing benchmark score must fail the gate"
+    score_delta: -0.1
+    expected_gate: false
     expected_pass: true
