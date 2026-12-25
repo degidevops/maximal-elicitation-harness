@@ -111,6 +111,7 @@ L6 self-evolving harness.
 - EV-2 (benchmark runner + suite/replay/holdout + anchors + baseline 1.0 noise band 0.0 + add-only test pass).
 - EV-3 (builder pipeline + clustering + L1 admission control + L1 evaluation gate + apply + auto-rollback + caps stop + 7 builder tests pass).
 - EV-4 (coherence review + report generator + metrics wiring EV-M1..EV-M6 + DoD C/B validators + 13 builder tests pass; total 26 tests pass).
+- Watcher daemon (`watch.ts` + `watch-core.ts`): auto-trigger out-of-band berbasis `fs.watch` + auto-spawn dari extension `signal-recorder` saat `session_start` (33 total tests pass).
 **Gate status:** DoD A (real end-to-end cycle) belum teramati; DoD C (10 patch) & DoD B (20 siklus) masih `pending` —
 butuh akumulasi siklus nyata; generator laporan: `node evolution/builder/report.ts` → `evolution/reports/evolution-report.md`.
 Jangan riset ulang dari nol — `NOTES.md` (§8.10–8.11) dan

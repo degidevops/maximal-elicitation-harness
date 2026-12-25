@@ -3,3 +3,8 @@
 
 # Sinyal runtime dinamis dari recorder lokal (skema ada di SCHEMA.md)
 evolution/ledger/signals.jsonl
+
+# Status & log runtime watcher/builder lokal
+evolution/builder/*.lock
+evolution/builder/watch-state.json
+evolution/reports/watcher.log

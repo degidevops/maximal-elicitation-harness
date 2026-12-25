@@ -18,6 +18,7 @@
 
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { spawn } from "node:child_process";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import {
   DEFAULTS,
@@ -79,6 +80,24 @@ export default function (pi: ExtensionAPI) {
       DEFAULTS.fallbackHours * 3600 * 1000,
     );
     fallbackTimer.unref?.(); // never keep the process alive for the recorder
+
+    // Auto-ensure the evolution watcher daemon is alive in the background.
+    // Idempotent: watch.ts acquires watch.lock; if already running it exits cleanly.
+    // Kill-switch: set EV_WATCHER_AUTOSTART=0 in env.
+    if (process.env.EV_WATCHER_AUTOSTART !== "0") {
+      try {
+        const watchScript = join(process.cwd(), "evolution", "builder", "watch.ts");
+        const child = spawn(process.execPath, [watchScript], {
+          cwd: process.cwd(),
+          detached: true,
+          stdio: "ignore",
+          env: process.env,
+        });
+        child.unref();
+      } catch {
+        /* watcher auto-spawn failure must never degrade or delay session */
+      }
+    }
   });
 
   pi.on("session_shutdown", async (event, _ctx) => {

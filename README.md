@@ -28,7 +28,7 @@ mengeluarkan kapabilitas model secara maksimal, dengan tiga lapis:
 | `evolution/ledger/` | **L6 EV-1**: skema & berkas ledger sinyal kegagalan & checkpoint (`SCHEMA.md`, `signals.jsonl`) |
 | `evolution/bench/` | **L6 EV-2**: dataset benchmark L2 (`suite/`, `replay/`, `holdout/`) & pengujian add-only invariant |
 | `evolution/constitution/` | **L6 EV-2**: batas sumber daya (`caps.yaml`) & anchor acuan (`anchors.yaml`) |
-| `evolution/builder/` | **L6 EV-2..EV-4**: benchmark runner (`run-bench.ts`), pipeline builder (`run-cycle.ts`, `cluster.ts`, `strategy/`, `enforce/`), coherence review (`strategy/coherence.ts`), report generator (`report.ts`) |
+| `evolution/builder/` | **L6 EV-2..EV-4**: benchmark runner (`run-bench.ts`), pipeline builder (`run-cycle.ts`, `cluster.ts`, `strategy/`, `enforce/`), watcher daemon (`watch.ts`, `watch-core.ts`), coherence review (`strategy/coherence.ts`), report generator (`report.ts`) |
 | `evolution/reports/` | **L6 EV-2..EV-4**: baseline (`baseline.json`), audit admission (`audit.jsonl`), registry patch (`last-known-good.json`), metrik (`metrics.json`), laporan (`evolution-report.md`, `dod-c.json`, `dod-b.json`) |
 | `.agents/skills/interview/` | **Fase 1**: skill pi `interview` (gerbang elicitation L0) — project-local, ter-discover; format pertanyaan default = opsi A/B/C + rekomendasi & alasan + escape hatch |
 | `specs/csv-data-export.md` | Artefak validasi: kontrak spec **approved** dari run greenfield (validasi format pertanyaan baru) |
